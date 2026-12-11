@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083954-C8DD-CommunicationValueMultiplicativityWithAQubitChannel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A,B,C,D$ be nonzero finite-dimensional complex Hilbert spaces with $\\dim A=\\dim B=2$. For every quantum channel $\\mathcal{M}:A\\to B$ and every quantum channel $\\mathcal{N}:C\\to D$, does the unassisted communication value satisfy\n$$\\operatorname{cv}(\\mathcal{M}\\otimes\\mathcal{N})=\\operatorname{cv}(\\mathcal{M})\\,\\operatorname{cv}(\\mathcal{N})?$$",
+          "title": "Multiplicativity of communication value with a qubit channel",
+          "value": "The conjecture tests whether the presence of a qubit channel forces joint encoding and joint measurement in parallel use to have the same optimal score as separate use, for every finite-dimensional second channel."
+        },
+        "zh": {
+          "statement": "设 $A,B,C,D$ 为非零有限维复希尔伯特空间，且 $\\dim A=\\dim B=2$。对任意量子信道 $\\mathcal{M}:A\\to B$ 和任意量子信道 $\\mathcal{N}:C\\to D$，无辅助通信值是否都满足\n$$\\operatorname{cv}(\\mathcal{M}\\otimes\\mathcal{N})=\\operatorname{cv}(\\mathcal{M})\\,\\operatorname{cv}(\\mathcal{N})\\text{？}$$",
+          "title": "量子比特信道与任意量子信道的通信值乘性",
+          "value": "这一猜想检验，在一个因子是量子比特信道的情况下，无论另一个有限维信道如何选择，并行使用时联合编码与联合测量的最优评分是否都等于分别使用所得最优评分的乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric Chitambar",
+          "Ian George",
+          "Brian Doolittle",
+          "Marius Junge"
+        ],
+        "locator": "Section Five, subsection C, page eleven, the unnumbered conjecture immediately before subsection D.",
+        "path": "README.md",
+        "prior_credit": "Eric Chitambar, Ian George, Brian Doolittle, and Marius Junge posed this conjecture in the first arXiv version of their paper. Theorem Five of that paper establishes the case of two qubit channels.",
+        "revision": "3147b91a70aa410ac1415cfcfac919eb2814eae6",
+        "sha256": "8b70368dbc5cc65c16c8a2daef43c0cc7d67d83ceb4f2da5a8483251b44a738f"
+      },
+      "state": "preparing",
+      "target_digest": "389c80d9826e6f567ce2f96609eda1f33f64835a6618cbd4b0fb00a265264d21"
+    }
+  }
 }
