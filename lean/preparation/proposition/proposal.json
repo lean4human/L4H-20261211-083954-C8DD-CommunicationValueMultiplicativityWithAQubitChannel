@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A,B,C,D$ be nonzero finite-dimensional complex Hilbert spaces with $\\dim A=\\dim B=2$. For every quantum channel $\\mathcal{M}:A\\to B$ and every quantum channel $\\mathcal{N}:C\\to D$, does the unassisted communication value satisfy",
+      "id": "channel-domains",
+      "lean_fragment": "          (Matrix.trace (effects y * applyChoi A B J (states x))).re))}\n  ∀ (a b : ℕ), 0 < a → 0 < b →\n    ∀ (J : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n      (K : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ),\n      isChannel (Fin 2) (Fin 2) J →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum channel is a complex-linear map between the matrix algebras of its input and output spaces. It preserves the trace, and tensoring it with the identity map on any finite matrix algebra preserves positive semidefiniteness.",
+      "id": "channel-predicate",
+      "lean_fragment": "  let isChannel (A B : Type) [Fintype A] [Fintype B]\n      [DecidableEq A] [DecidableEq B]\n      (J : Matrix (A × B) (A × B) ℂ) : Prop :=\n    J.PosSemidef ∧\n      ∀ i j : A, (∑ k : B, J (i, k) (j, k)) = (1 : Matrix A A ℂ) i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\bigl(E_y\\,\\Phi(\\rho_x)\\bigr)",
+      "id": "choi-action",
+      "lean_fragment": "  let applyChoi (A B : Type) [Fintype A]\n      (J : Matrix (A × B) (A × B) ℂ) (X : Matrix A A ℂ) : Matrix B B ℂ :=\n    fun k l => ∑ i : A, ∑ j : A, X i j * J (i, k) (j, l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a channel $\\Phi$, let $m,n$ range independently over the positive integers. Each input $\\rho_x$ is a density operator, so $\\rho_x\\succeq 0$ and $\\operatorname{Tr}(\\rho_x)=1$. The decoding measurement ranges over all output positive operator-valued measures $\\{E_y\\}_{y=1}^n$, with $E_y\\succeq 0$ and $\\sum_{y=1}^n E_y=I$.",
+      "id": "protocol-choices",
+      "lean_fragment": "    sSup {v : ℝ | ∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n      ∃ (states : Fin m → Matrix A A ℂ) (effects : Fin n → Matrix B B ℂ),\n        (∀ x, (states x).PosSemidef ∧ Matrix.trace (states x) = 1) ∧\n        (∀ y, (effects y).PosSemidef) ∧ (∑ y, effects y) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{cv}(\\Phi)=\\sup_{m,n\\ge 1}\\ \\sup_{\\{\\rho_x\\},\\,\\{E_y\\}}\\sum_{y=1}^{n}\\max_{1\\le x\\le m}\\operatorname{Tr}\\bigl(E_y\\,\\Phi(\\rho_x)\\bigr).$$",
+      "id": "protocol-score",
+      "lean_fragment": "  let communicationValue (A B : Type) [Fintype A] [Fintype B]\n      [DecidableEq A] [DecidableEq B]\n      (J : Matrix (A × B) (A × B) ℂ) : ℝ :=\n    sSup {v : ℝ | ∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n      ∃ (states : Fin m → Matrix A A ℂ) (effects : Fin n → Matrix B B ℂ),\n        (∀ x, (states x).PosSemidef ∧ Matrix.trace (states x) = 1) ∧\n        (∀ y, (effects y).PosSemidef) ∧ (∑ y, effects y) = 1 ∧\n        v = ∑ y : Fin n, sSup (Set.range (fun x : Fin m =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tensor-product channel acts from $A\\otimes C$ to $B\\otimes D$ and is specified on simple tensors by $(\\mathcal{M}\\otimes\\mathcal{N})(X\\otimes Y)=\\mathcal{M}(X)\\otimes\\mathcal{N}(Y)$. Its states and measurements range over the full joint input and output spaces, respectively.",
+      "id": "parallel-channel",
+      "lean_fragment": "      isChannel (Fin a) (Fin b) K →\n      let productChoi :\n          Matrix ((Fin 2 × Fin a) × (Fin 2 × Fin b))\n            ((Fin 2 × Fin a) × (Fin 2 × Fin b)) ℂ :=\n        fun u v => J (u.1.1, u.2.1) (v.1.1, v.2.1) *\n          K (u.1.2, u.2.2) (v.1.2, v.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{cv}(\\mathcal{M}\\otimes\\mathcal{N})=\\operatorname{cv}(\\mathcal{M})\\,\\operatorname{cv}(\\mathcal{N})?$$",
+      "id": "multiplicativity",
+      "lean_fragment": "          (Matrix.trace (effects y * applyChoi A B J (states x))).re))}\n  ∀ (a b : ℕ), 0 < a → 0 < b →\n    ∀ (J : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n      (K : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ),\n      isChannel (Fin 2) (Fin 2) J →\n      isChannel (Fin a) (Fin b) K →\n      let productChoi :\n          Matrix ((Fin 2 × Fin a) × (Fin 2 × Fin b))\n            ((Fin 2 × Fin a) × (Fin 2 × Fin b)) ℂ :=\n        fun u v => J (u.1.1, u.2.1) (v.1.1, v.2.1) *\n          K (u.1.2, u.2.2) (v.1.2, v.2.2)\n      communicationValue (Fin 2 × Fin a) (Fin 2 × Fin b) productChoi =",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3147b91a70aa410ac1415cfcfac919eb2814eae6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines channels by their Choi matrices and the unassisted score by all finite encodings and decoding measurements. The score of the parallel channel allows all joint states and all joint measurements.",
+      "credit": "Eric Chitambar, Ian George, Brian Doolittle, and Marius Junge posed this conjecture in the first preprint of The Communication Value of a Quantum Channel in September 2021. Their Theorem Five proves the case of two qubit channels.",
+      "motivation": "Communication value measures the unnormalized guessing score for classical data sent through a quantum channel. The conjecture asks whether the product of the separate scores reaches the parallel optimum whenever one channel has a two dimensional input and output.",
+      "statement": "Let $A,B,C,D$ be nonzero finite-dimensional complex Hilbert spaces with $\\dim A=\\dim B=2$. For every quantum channel $\\mathcal{M}:A\\to B$ and every quantum channel $\\mathcal{N}:C\\to D$, does the unassisted communication value satisfy\n$$\\operatorname{cv}(\\mathcal{M}\\otimes\\mathcal{N})=\\operatorname{cv}(\\mathcal{M})\\,\\operatorname{cv}(\\mathcal{N})?$$",
+      "title": "Multiplicativity of communication value with a qubit channel"
+    },
+    "zh": {
+      "contribution": "形式化目标用蔡氏矩阵表示信道。无辅助通信值遍历所有有限的输入态编码与解码测量，并行协议可以在完整的联合输入空间制备状态，并在完整的联合输出空间测量。",
+      "credit": "Eric Chitambar、Ian George、Brian Doolittle 和 Marius Junge 在二零二一年九月发布的《量子信道的通信值》第一版预印本中提出这一猜想。原文定理五证明了两个信道均为量子比特信道的情形。",
+      "motivation": "通信值衡量量子信道传送经典输入时的未归一化猜测得分。猜想询问，当一个信道的输入和输出均为二维时，分别使用所得最优得分的乘积是否就是并行使用的最优得分。",
+      "statement": "设 $A,B,C,D$ 为非零有限维复希尔伯特空间，且 $\\dim A=\\dim B=2$。对任意量子信道 $\\mathcal{M}:A\\to B$ 和任意量子信道 $\\mathcal{N}:C\\to D$，无辅助通信值是否都满足\n$$\\operatorname{cv}(\\mathcal{M}\\otimes\\mathcal{N})=\\operatorname{cv}(\\mathcal{M})\\,\\operatorname{cv}(\\mathcal{N})\\text{？}$$",
+      "title": "量子比特信道与任意量子信道的通信值乘性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083954-C8DD-CommunicationValueMultiplicativityWithAQubitChannel",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included on either side of the second channel and either alphabet may have size one. The case of two qubit channels remains included.",
+    "correspondence": {
+      "conclusion": "The unassisted value of the parallel channel equals the product of the separate unassisted values.",
+      "correspondence": "Orthonormal coordinates represent the channels by Choi matrices, the protocols by finite matrix families, and the parallel channel by a regrouped product of Choi matrices.",
+      "definitions": "Equations one through four define the unassisted score. Section Two gives the unnormalized Choi representation used by the target.",
+      "hypotheses": "Both maps are completely positive and trace preserving. The first input and output have dimension two. The second input and output dimensions vary independently.",
+      "reviewer": "site-review-YRiGkgHJSz7mBvY9JT8iGO2M5KaoB5D2RITG1YAkD0I",
+      "scope": "The formal equality states the affirmative answer to the original authors’ conjecture. The second channel may have different input and output dimensions and may itself be a qubit channel.",
+      "source_statement": "The first preprint asks for multiplicativity of unassisted communication value with a qubit channel and any other channel in the unnumbered conjecture on page eleven."
+    },
+    "dependencies": "The source uses the Choi convention and the operational definitions of equations one through four. The frozen Lean file imports Mathlib and defines its own channel predicate, map reconstruction and score.",
+    "domains": "All four Hilbert spaces are finite dimensional, complex and nonzero. The protocol alphabets have positive natural sizes, and the scores are real.",
+    "nonvacuity": "The identity qubit channel and a trace-to-fixed-state channel on the second factor witness the domain. The single-state and single-effect protocol scores one, and every score is bounded by the output dimension.",
+    "preparer": "site-publication-3147b91a70aa410ac1415cfcfac919eb2814eae6",
+    "reviewer": "site-review-YRiGkgHJSz7mBvY9JT8iGO2M5KaoB5D2RITG1YAkD0I",
+    "source_sha256": "8b70368dbc5cc65c16c8a2daef43c0cc7d67d83ceb4f2da5a8483251b44a738f",
+    "target_digest": "389c80d9826e6f567ce2f96609eda1f33f64835a6618cbd4b0fb00a265264d21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Chitambar",
+      "Ian George",
+      "Brian Doolittle",
+      "Marius Junge"
+    ],
+    "locator": "Section Five, subsection C, page eleven, the unnumbered conjecture immediately before subsection D.",
+    "path": "README.md",
+    "prior_credit": "Eric Chitambar, Ian George, Brian Doolittle, and Marius Junge posed this conjecture in the first arXiv version of their paper. Theorem Five of that paper establishes the case of two qubit channels.",
+    "revision": "3147b91a70aa410ac1415cfcfac919eb2814eae6",
+    "sha256": "8b70368dbc5cc65c16c8a2daef43c0cc7d67d83ceb4f2da5a8483251b44a738f"
+  },
+  "source_digest": "8b70368dbc5cc65c16c8a2daef43c0cc7d67d83ceb4f2da5a8483251b44a738f",
+  "sources": {
+    "README.md": {
+      "sha256": "8b70368dbc5cc65c16c8a2daef43c0cc7d67d83ceb4f2da5a8483251b44a738f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let isChannel (A B : Type) [Fintype A] [Fintype B]\n      [DecidableEq A] [DecidableEq B]\n      (J : Matrix (A × B) (A × B) ℂ) : Prop :=\n    J.PosSemidef ∧\n      ∀ i j : A, (∑ k : B, J (i, k) (j, k)) = (1 : Matrix A A ℂ) i j\n  let applyChoi (A B : Type) [Fintype A]\n      (J : Matrix (A × B) (A × B) ℂ) (X : Matrix A A ℂ) : Matrix B B ℂ :=\n    fun k l => ∑ i : A, ∑ j : A, X i j * J (i, k) (j, l)\n  let communicationValue (A B : Type) [Fintype A] [Fintype B]\n      [DecidableEq A] [DecidableEq B]\n      (J : Matrix (A × B) (A × B) ℂ) : ℝ :=\n    sSup {v : ℝ | ∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n      ∃ (states : Fin m → Matrix A A ℂ) (effects : Fin n → Matrix B B ℂ),\n        (∀ x, (states x).PosSemidef ∧ Matrix.trace (states x) = 1) ∧\n        (∀ y, (effects y).PosSemidef) ∧ (∑ y, effects y) = 1 ∧\n        v = ∑ y : Fin n, sSup (Set.range (fun x : Fin m =>\n          (Matrix.trace (effects y * applyChoi A B J (states x))).re))}\n  ∀ (a b : ℕ), 0 < a → 0 < b →\n    ∀ (J : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n      (K : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ),\n      isChannel (Fin 2) (Fin 2) J →\n      isChannel (Fin a) (Fin b) K →\n      let productChoi :\n          Matrix ((Fin 2 × Fin a) × (Fin 2 × Fin b))\n            ((Fin 2 × Fin a) × (Fin 2 × Fin b)) ℂ :=\n        fun u v => J (u.1.1, u.2.1) (v.1.1, v.2.1) *\n          K (u.1.2, u.2.2) (v.1.2, v.2.2)\n      communicationValue (Fin 2 × Fin a) (Fin 2 × Fin b) productChoi =\n        communicationValue (Fin 2) (Fin 2) J * communicationValue (Fin a) (Fin b) K\n",
+    "state": "preparing",
+    "target_digest": "389c80d9826e6f567ce2f96609eda1f33f64835a6618cbd4b0fb00a265264d21"
+  },
+  "target_id": "proposition"
+}

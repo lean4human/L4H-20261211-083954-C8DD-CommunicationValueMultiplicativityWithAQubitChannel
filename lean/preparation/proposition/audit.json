@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both second-channel dimensions may equal one independently. The two-qubit case is included.",
+      "clause": "channel-domains",
+      "conclusion": "Every pair of channels satisfying those conditions enters the universal equality.",
+      "definitions": "Orthonormal bases identify the complex Hilbert spaces with standard coordinate spaces.",
+      "dependencies": "Section Two specifies finite dimensions and the conjecture specifies the first channel dimensions.",
+      "hypotheses": "The first factor has two dimensions on both sides. The channel assumptions apply to both factors.",
+      "nonvacuity": "The qubit identity and a trace-to-fixed-state channel witness every admissible dimension pair.",
+      "quantifiers": "The second input and output dimensions range over independent positive natural numbers.",
+      "scope_and_credit": "The four authors ask to extend their two-qubit theorem to any second channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An output of dimension one forces the Choi matrix to be the input identity, and an input of dimension one gives an output density matrix.",
+      "clause": "channel-predicate",
+      "conclusion": "The predicate selects the finite dimensional channels stated in the assumptions.",
+      "definitions": "Under the unnormalized convention each Choi block is the image of its input matrix unit.",
+      "dependencies": "Section Two states the Choi correspondence and specifies the unnormalized convention.",
+      "hypotheses": "Choi positivity imposes complete positivity and the output partial trace imposes trace preservation.",
+      "nonvacuity": "Identity channels and trace-to-fixed-state channels meet positivity and the partial trace condition.",
+      "quantifiers": "The output partial trace identity holds for every ordered pair of input indices, for both channel matrices.",
+      "scope_and_credit": "The predicate applies the original authors’ definition of a quantum channel to each factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For input dimension one this is scalar multiplication of the single Choi block.",
+      "clause": "choi-action",
+      "conclusion": "The reconstructed matrix equals the output state in the original Born probability.",
+      "definitions": "Each Choi block is multiplied by its matching matrix entry in the input, the coefficient of the corresponding matrix unit.",
+      "dependencies": "The reconstruction uses the unnormalized Choi matrix-unit convention and the Born trace uses equation two.",
+      "hypotheses": "The score applies this reconstruction to a channel matrix and an input density operator.",
+      "nonvacuity": "For the identity channel the Choi blocks are matrix units, and reconstruction returns the input.",
+      "quantifiers": "The two sums range over ordered input index pairs at each pair of output indices.",
+      "scope_and_credit": "The author-defined channel action and Born probability both retain their meaning in matrix coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either alphabet may have size one. Repeated states and zero effects are available.",
+      "clause": "protocol-choices",
+      "conclusion": "These are all state encodings and decoding POVMs in the operational definition.",
+      "definitions": "States are positive semidefinite of trace one and effects are positive semidefinite summing to the output identity.",
+      "dependencies": "The original Definition One optimizes over both state and POVM families and over both sizes.",
+      "hypotheses": "The domain consists of one such state per input and one effect per output with the POVM constraint.",
+      "nonvacuity": "One basis state with the identity effect gives an admissible protocol of score one.",
+      "quantifiers": "The two positive alphabet sizes vary independently and both finite families vary over every admissible choice.",
+      "scope_and_credit": "The operational choices are unassisted and use the full domains of each channel being evaluated.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton input gives a singleton maximum. The score is bounded above by the output dimension.",
+      "clause": "protocol-score",
+      "conclusion": "The inner supremum equals the finite maximum. The outer supremum gives the fixed-size optima followed by the supremum over sizes.",
+      "definitions": "The real trace of an effect times the output state equals the Born probability because the trace of a product of positive matrices is real.",
+      "dependencies": "The classical score uses equation one. Equations two through four give its quantum optimization and compactness yields the fixed-size maximum.",
+      "hypotheses": "The inner range is finite and nonempty by the input size guard. Each channel output is a density operator.",
+      "nonvacuity": "The score one is attained with the identity effect. Each maximum is bounded above by the trace of its effect since channel outputs are bounded by the identity.",
+      "quantifiers": "At each output the score first maximizes over inputs, then sums over outputs and takes the supremum of all protocol scores.",
+      "scope_and_credit": "The same unnormalized, unassisted score is used throughout the original conjecture and its Lean encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension-one factors keep their full joint state and effect spaces under the stated product coordinates.",
+      "clause": "parallel-channel",
+      "conclusion": "Reconstruction on tensors of matrix units gives the channel action on simple tensors and hence on every joint input.",
+      "definitions": "The formula regroups the inputs together and the outputs together while taking products of the original Choi entries.",
+      "dependencies": "The parallel action uses the Choi block convention and the tensor product in the original equality.",
+      "hypotheses": "Positivity is preserved by tensoring and reindexing. The output partial trace factors into the two input identities.",
+      "nonvacuity": "The tensor of two channels is a channel. Product protocols are particular feasible choices in the full optimization.",
+      "quantifiers": "Both Choi matrices enter every product entry. The optimization allows all states on the joint input and effects on the joint output.",
+      "scope_and_credit": "The claimed equality compares fully joint encoding and measurement with the product of separately optimized scores.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two-qubit theorem is in scope. The higher dimensional Werner–Holevo counterexample uses two factors of dimension at least three.",
+      "clause": "multiplicativity",
+      "conclusion": "The target is the affirmative equality. An admissible pair with unequal scores on the two sides would refute it.",
+      "definitions": "The left side is the communication value of the parallel channel and the right side is the product of its factors’ values.",
+      "dependencies": "The conjecture specifies the equality and the domains. Definition One and Section Two specify its quantities and channel convention.",
+      "hypotheses": "Both factors are channels and the first has two dimensional input and output.",
+      "nonvacuity": "The channel conditions are inhabited, and all three scores are finite by the operational bounds.",
+      "quantifiers": "The equality is asserted for all positive dimensions of the second channel and all admissible pairs of channel matrices.",
+      "scope_and_credit": "The four original authors formulated the conjecture in 2021. Their Theorem Five establishes the two-qubit case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67caf2bad220996b64c13488db533fbbb30b82ea7646fb337ded44cde15c898c",
+  "repository": "lean4human/L4H-20261211-083954-C8DD-CommunicationValueMultiplicativityWithAQubitChannel",
+  "reviewer_operation": "site-review-YRiGkgHJSz7mBvY9JT8iGO2M5KaoB5D2RITG1YAkD0I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page eleven conjecture is a universal equality for parallel use of a qubit channel and any other finite dimensional channel. The clauses cover the full dimension and channel assumptions, Choi reconstruction and the Born rule, all finite protocol families, the optimization order, the parallel action with all joint protocols, and the real equality. Definition One and the Choi convention of Section Two apply throughout.",
+  "source_digest": "8b70368dbc5cc65c16c8a2daef43c0cc7d67d83ceb4f2da5a8483251b44a738f",
+  "target_id": "proposition"
+}
