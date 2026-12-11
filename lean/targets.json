@@ -24,6 +24,30 @@
           "value": "这一猜想检验，在一个因子是量子比特信道的情况下，无论另一个有限维信道如何选择，并行使用时联合编码与联合测量的最优评分是否都等于分别使用所得最优评分的乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included on either side of the second channel and either alphabet may have size one. The case of two qubit channels remains included.",
+        "correspondence": {
+          "conclusion": "The unassisted value of the parallel channel equals the product of the separate unassisted values.",
+          "correspondence": "Orthonormal coordinates represent the channels by Choi matrices, the protocols by finite matrix families, and the parallel channel by a regrouped product of Choi matrices.",
+          "definitions": "Equations one through four define the unassisted score. Section Two gives the unnormalized Choi representation used by the target.",
+          "hypotheses": "Both maps are completely positive and trace preserving. The first input and output have dimension two. The second input and output dimensions vary independently.",
+          "reviewer": "site-review-YRiGkgHJSz7mBvY9JT8iGO2M5KaoB5D2RITG1YAkD0I",
+          "scope": "The formal equality states the affirmative answer to the original authors’ conjecture. The second channel may have different input and output dimensions and may itself be a qubit channel.",
+          "source_statement": "The first preprint asks for multiplicativity of unassisted communication value with a qubit channel and any other channel in the unnumbered conjecture on page eleven."
+        },
+        "dependencies": "The source uses the Choi convention and the operational definitions of equations one through four. The frozen Lean file imports Mathlib and defines its own channel predicate, map reconstruction and score.",
+        "domains": "All four Hilbert spaces are finite dimensional, complex and nonzero. The protocol alphabets have positive natural sizes, and the scores are real.",
+        "evidence": {
+          "audit_sha256": "78fc3e9c5a56ffe5e25a45cb35bc43133975bbf46c47b1cc56dba4813520c0f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "67caf2bad220996b64c13488db533fbbb30b82ea7646fb337ded44cde15c898c"
+        },
+        "nonvacuity": "The identity qubit channel and a trace-to-fixed-state channel on the second factor witness the domain. The single-state and single-effect protocol scores one, and every score is bounded by the output dimension.",
+        "preparer": "site-publication-3147b91a70aa410ac1415cfcfac919eb2814eae6",
+        "reviewer": "site-review-YRiGkgHJSz7mBvY9JT8iGO2M5KaoB5D2RITG1YAkD0I",
+        "source_sha256": "8b70368dbc5cc65c16c8a2daef43c0cc7d67d83ceb4f2da5a8483251b44a738f",
+        "target_digest": "389c80d9826e6f567ce2f96609eda1f33f64835a6618cbd4b0fb00a265264d21"
+      },
       "source": {
         "authors": [
           "Eric Chitambar",
@@ -37,7 +61,7 @@
         "revision": "3147b91a70aa410ac1415cfcfac919eb2814eae6",
         "sha256": "8b70368dbc5cc65c16c8a2daef43c0cc7d67d83ceb4f2da5a8483251b44a738f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "389c80d9826e6f567ce2f96609eda1f33f64835a6618cbd4b0fb00a265264d21"
     }
   }
